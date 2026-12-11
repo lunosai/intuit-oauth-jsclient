@@ -26,7 +26,8 @@
 
 const atob = require('atob');
 const Csrf = require('csrf');
-const queryString = require('query-string');
+// query-string is ESM-only from v8; require(esm) (Node >= 22.12) exposes it as `.default`.
+const queryString = require('query-string').default;
 const axios = require('axios');
 const os = require('os');
 const winston = require('winston');

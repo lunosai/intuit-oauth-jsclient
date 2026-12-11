@@ -382,7 +382,7 @@ implementations which conforms to the specifications.
 
 # Requirements
 
-The Node.js client library is tested against the `Node 10` and newer versions.
+The Node.js client library is tested against `Node 22.12` and newer versions.
 
 | Version                                                                          | Node support                      |
 |----------------------------------------------------------------------------------|-----------------------------------|
