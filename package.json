@@ -1,5 +1,5 @@
 {
-  "name": "intuit-oauth",
+  "name": "@lunosai/intuit-oauth",
   "version": "5.0.0",
   "description": "Intuit Node.js client for OAuth2.0 and OpenIDConnect",
   "main": "./src/OAuthClient.js",
@@ -65,7 +65,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/intuit/oauth-jsclient.git"
+    "url": "git+https://github.com/lunosai/intuit-oauth-jsclient.git"
   },
   "author": {
     "name": "Anil Kumar",
@@ -73,9 +73,9 @@
   },
   "license": "Apache-2.0",
   "bugs": {
-    "url": "https://github.com/intuit/oauth-jsclient/issues"
+    "url": "https://github.com/lunosai/intuit-oauth-jsclient/issues"
   },
-  "homepage": "https://github.com/intuit/oauth-jsclient",
+  "homepage": "https://github.com/lunosai/intuit-oauth-jsclient",
   "dependencies": {
     "atob": "2.1.2",
     "axios": "^1.18.1",
@@ -101,6 +101,10 @@
     "sinon": "^9.0.2"
   },
   "snyk": true,
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/",
+    "access": "public"
+  },
   "overrides": {
     "mocha": {
       "diff": "^8.0.3",

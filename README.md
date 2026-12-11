@@ -28,13 +28,13 @@ A Node.js client for Intuit's OAuth 2.0 implementation.
 ## Installation
 
 ```bash
-npm install intuit-oauth
+npm install @lunosai/intuit-oauth
 ```
 
 ## Usage
 
 ```javascript
-const OAuthClient = require('intuit-oauth');
+const OAuthClient = require('@lunosai/intuit-oauth');
 
 const oauthClient = new OAuthClient({
   clientId: 'your_client_id',
@@ -390,7 +390,7 @@ The Node.js client library is tested against `Node 22.12` and newer versions.
 | [intuit-oauth@2.x.x](https://github.com/intuit/oauth-jsclient/tree/2.0.0)        | Node 7.x or higher                |
 | [intuit-oauth@3.x.x](https://github.com/intuit/oauth-jsclient/tree/3.0.2)        | Node 8.x or Node 9.x and higher   |
 | [intuit-oauth@4.x.x](https://github.com/intuit/oauth-jsclient/tree/4.2.5)        | Node 10.x or higher               |
-| intuit-oauth@5.x.x                                                               | Node 22.12 or higher              |
+| @lunosai/intuit-oauth@5.x.x                                                      | Node 22.12 or higher              |
 
 **Note**: Older node versions are not supported.
 
@@ -403,13 +403,13 @@ Follow the instructions below to use the library :
 1. Install the NPM package:
 
    ```sh
-   npm install intuit-oauth --save
+   npm install @lunosai/intuit-oauth --save
    ```
 
 2. Require the Library:
 
    ```js
-   const OAuthClient = require('intuit-oauth');
+   const OAuthClient = require('@lunosai/intuit-oauth');
 
    const oauthClient = new OAuthClient({
      clientId: '<Enter your clientId>',

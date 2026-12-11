@@ -2,6 +2,8 @@
 
 ## [5.0.0](https://github.com/intuit/oauth-jsclient/tree/5.0.0)
 #### Breaking Changes
+- **BREAKING**: Published as **`@lunosai/intuit-oauth`** on npmjs.com (was `intuit-oauth`).
+  Install with `npm install @lunosai/intuit-oauth` and `require('@lunosai/intuit-oauth')`.
 - **BREAKING**: Minimum supported Node.js version is now **22.12** (was 10).
   - `query-string` v8+ is ESM-only; this CommonJS library now loads it via `require(esm)`,
     which is available without a flag from Node 22.12.
