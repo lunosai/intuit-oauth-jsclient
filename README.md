@@ -389,6 +389,8 @@ The Node.js client library is tested against `Node 22.12` and newer versions.
 | [intuit-oauth@1.x.x](https://github.com/intuit/oauth-jsclient/tree/1.5.0)        | Node 6.x or higher                |
 | [intuit-oauth@2.x.x](https://github.com/intuit/oauth-jsclient/tree/2.0.0)        | Node 7.x or higher                |
 | [intuit-oauth@3.x.x](https://github.com/intuit/oauth-jsclient/tree/3.0.2)        | Node 8.x or Node 9.x and higher   |
+| [intuit-oauth@4.x.x](https://github.com/intuit/oauth-jsclient/tree/4.2.5)        | Node 10.x or higher               |
+| intuit-oauth@5.x.x                                                               | Node 22.12 or higher              |
 
 **Note**: Older node versions are not supported.
 
