@@ -1,5 +1,30 @@
 # Changelog
 
+## [5.0.0](https://github.com/intuit/oauth-jsclient/tree/5.0.0)
+#### Breaking Changes
+- **BREAKING**: Published as **`@lunosai/intuit-oauth`** on npmjs.com (was `intuit-oauth`).
+  Install with `npm install @lunosai/intuit-oauth` and `require('@lunosai/intuit-oauth')`.
+- **BREAKING**: Minimum supported Node.js version is now **22.12** (was 10).
+  - `query-string` v8+ is ESM-only; this CommonJS library now loads it via `require(esm)`,
+    which is available without a flag from Node 22.12.
+  - On older Node versions `npm install` only warns (`EBADENGINE`), but the library fails
+    to load with `ERR_REQUIRE_ESM`. Stay on `intuit-oauth@4.x` if you cannot upgrade Node.
+  - No public API changes.
+#### Security
+- Bumped `query-string` from `^6.12.1` to `^10.0.1`. This removes the transitive
+  `decode-uri-component@0.2.2`, which is affected by two denial-of-service advisories in its
+  percent-decoding fallback
+  ([GHSA-vcc3-ghjq-m6fr](https://github.com/advisories/GHSA-vcc3-ghjq-m6fr),
+  [GHSA-qr28-fpjm-wq7f](https://github.com/advisories/GHSA-qr28-fpjm-wq7f)).
+  `query-string` 10 uses its own linear-time decoder.
+#### Behaviour
+- In `createToken()`, a truncated multi-byte percent escape in the callback query (e.g. `%E0%A4%A`)
+  now decodes to `U+FFFD`, matching the WHATWG URL parser, instead of being passed through raw.
+  Valid input and other malformed input (e.g. a stray `%`) decode as before.
+#### Tests / CI
+- Added regression tests for decoding the OAuth callback query string, including a DoS timing guard.
+- CI and publish workflows now run on Node 22.x/24.x.
+
 ## [4.2.5](https://github.com/intuit/oauth-jsclient/tree/4.2.5)
 #### Packaging
 - Added a `files` allowlist to `package.json` so the published tarball only contains

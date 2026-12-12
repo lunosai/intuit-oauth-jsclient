@@ -1,16 +1,20 @@
 name: Publish to npm
 
-# Publishes the package to the npm registry when a GitHub Release is published.
+# Publishes @lunosai/intuit-oauth to the public npm registry (npmjs.com) when a GitHub
+# Release is published on lunosai/intuit-oauth-jsclient.
 #
 # Auth: npm Trusted Publisher (OIDC). No NPM_TOKEN secret required — npm trusts
 # this workflow directly. One-time setup on npmjs.com:
 #   Package -> Settings -> Trusted Publisher -> GitHub Actions
-#     Organization/user: intuit
-#     Repository:        oauth-jsclient
+#   npm only allows this once the package exists, so a member of the "lunosai" npm
+#   org does the very first publish of @lunosai/intuit-oauth by hand
+#   (`npm publish --access public`), then adds the Trusted Publisher below.
+#     Organization/user: lunosai
+#     Repository:        intuit-oauth-jsclient
 #     Workflow filename: publish.yml
 #
 # Flow: bump version + CHANGELOG via PR -> create a GitHub Release (tag = version,
-# e.g. 4.2.4) -> this workflow runs tests, verifies the tag matches package.json,
+# e.g. 5.0.0) -> this workflow runs tests, verifies the tag matches package.json,
 # then publishes via OIDC (with provenance).
 
 on:
@@ -23,6 +27,8 @@ permissions:
 
 jobs:
   publish:
+    # Only publish from the Lunos repository, never from forks.
+    if: github.repository == 'lunosai/intuit-oauth-jsclient'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -31,8 +37,9 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20.x
+          node-version: 22.x
           registry-url: https://registry.npmjs.org
+          scope: '@lunosai'
 
       # OIDC/Trusted Publishing requires npm >= 11.5.1
       - name: Upgrade npm

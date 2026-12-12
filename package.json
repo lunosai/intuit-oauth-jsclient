@@ -1,6 +1,6 @@
 {
-  "name": "intuit-oauth",
-  "version": "4.2.5",
+  "name": "@lunosai/intuit-oauth",
+  "version": "5.0.0",
   "description": "Intuit Node.js client for OAuth2.0 and OpenIDConnect",
   "main": "./src/OAuthClient.js",
   "types": "./types/index.d.ts",
@@ -61,11 +61,11 @@
     ]
   },
   "engines": {
-    "node": ">=10"
+    "node": ">=22.12.0"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/intuit/oauth-jsclient.git"
+    "url": "git+https://github.com/lunosai/intuit-oauth-jsclient.git"
   },
   "author": {
     "name": "Anil Kumar",
@@ -73,15 +73,15 @@
   },
   "license": "Apache-2.0",
   "bugs": {
-    "url": "https://github.com/intuit/oauth-jsclient/issues"
+    "url": "https://github.com/lunosai/intuit-oauth-jsclient/issues"
   },
-  "homepage": "https://github.com/intuit/oauth-jsclient",
+  "homepage": "https://github.com/lunosai/intuit-oauth-jsclient",
   "dependencies": {
     "atob": "2.1.2",
     "axios": "^1.18.1",
     "csrf": "^3.0.4",
     "jsonwebtoken": "^9.0.2",
-    "query-string": "^6.12.1",
+    "query-string": "^10.0.1",
     "rsa-pem-from-mod-exp": "^0.8.4",
     "winston": "^3.1.0"
   },
@@ -94,13 +94,17 @@
     "eslint-config-airbnb-base": "^15.0.0",
     "eslint-config-prettier": "^8.10.0",
     "eslint-plugin-import": "^2.29.1",
-    "mocha": "^11.7.5",
+    "mocha": "^12.0.3",
     "nock": "^9.2.3",
     "nyc": "^18.0.0",
     "prettier": "^2.0.5",
     "sinon": "^9.0.2"
   },
   "snyk": true,
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/",
+    "access": "public"
+  },
   "overrides": {
     "mocha": {
       "diff": "^8.0.3",
